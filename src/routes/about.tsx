@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SectionHeader } from "@/routes/index";
-import { TEL_URL, WHATSAPP_URL } from "@/lib/site-data";
+import { TEL_URL } from "@/lib/site-data";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -78,7 +78,6 @@ function About() {
           </div>
           <div className="text-center mt-12 flex flex-wrap gap-3 justify-center">
             <a href={TEL_URL} className="bg-gold text-black font-bold px-6 py-3 rounded-md">اتصل الآن 📞</a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="border-2 border-gold text-gold font-bold px-6 py-3 rounded-md">واتساب 💬</a>
           </div>
         </div>
       </section>

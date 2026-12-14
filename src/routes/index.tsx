@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SERVICES, NEIGHBORHOODS, TEL_URL, WHATSAPP_URL, PHONE_DISPLAY, PHONE, COVERAGE_PARAGRAPH, PRIMARY_NEIGHBORHOODS_EN } from "@/lib/site-data";
-import { ServiceIcon, StarIcon, WhatsAppIcon } from "@/components/icons";
+import { SERVICES, NEIGHBORHOODS, TEL_URL, PHONE_DISPLAY, PHONE, COVERAGE_PARAGRAPH, PRIMARY_NEIGHBORHOODS_EN } from "@/lib/site-data";
+import { PhoneIcon, ServiceIcon, StarIcon } from "@/components/icons";
 import heroImage from "@/assets/hero-carpenter.jpg";
 
 export const Route = createFileRoute("/")({
@@ -80,9 +80,6 @@ function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={TEL_URL} className="bg-gold text-black font-bold px-6 py-3.5 rounded-md hover:bg-[oklch(0.82_0.14_85)] transition inline-flex items-center gap-2">
                 اتصل الآن 📞
-              </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="border-2 border-gold text-gold font-bold px-6 py-3.5 rounded-md hover:bg-gold hover:text-black transition inline-flex items-center gap-2">
-                واتساب 💬
               </a>
             </div>
             <div className="mt-10 flex flex-wrap gap-8 text-sm">
@@ -181,18 +178,11 @@ function Home() {
           <div>
             <SectionHeader align="start" kicker="تواصل معنا" titleAr="جاهزون لخدمتك في أي وقت" titleEn="Contact Us" />
             <p className="mt-6 text-muted-foreground leading-relaxed">
-              اتصل بنا الآن أو راسلنا عبر واتساب للحصول على عرض سعر مجاني خلال دقائق. مقرنا في <strong className="text-ink">حي الحمدانية بجدة</strong> ونصل إليك في جميع الأحياء المجاورة.
+              اتصل بنا الآن للحصول على عرض سعر مجاني. مقرنا في <strong className="text-ink">حي الحمدانية بجدة</strong> ونصل إليك في جميع الأحياء المجاورة.
             </p>
             <div className="mt-8 space-y-4">
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-4 bg-ink text-white rounded-lg px-5 py-4 hover:bg-gold hover:text-black transition">
-                <WhatsAppIcon className="h-7 w-7 text-[#25D366]" />
-                <div>
-                  <div className="text-xs opacity-70">واتساب — اضغط للمحادثة</div>
-                  <div className="font-bold font-en" ><span style={{ unicodeBidi: "isolate", direction: "ltr" }}>{PHONE_DISPLAY}</span></div>
-                </div>
-              </a>
-              <a href={TEL_URL} className="flex items-center gap-4 bg-[#25D366] text-white rounded-lg px-5 py-4 hover:opacity-90 transition">
-                <span className="text-2xl">📞</span>
+              <a href={TEL_URL} className="flex items-center gap-4 bg-ink text-white rounded-lg px-5 py-4 hover:bg-gold hover:text-black transition">
+                <PhoneIcon className="h-7 w-7 text-gold" />
                 <div>
                   <div className="text-xs opacity-90">اتصل الآن</div>
                   <div className="font-bold font-en" ><span style={{ unicodeBidi: "isolate", direction: "ltr" }}>{PHONE_DISPLAY}</span></div>

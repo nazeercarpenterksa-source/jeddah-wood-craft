@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { SERVICES, TEL_URL, WHATSAPP_URL, WHATSAPP, PHONE_DISPLAY } from "@/lib/site-data";
+import { TEL_URL, PHONE_DISPLAY } from "@/lib/site-data";
 import { SectionHeader } from "@/routes/index";
+import { PhoneIcon } from "@/components/icons";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "تواصل معنا | نجار الحمدانية جده فك و تركيب اثاث و صيانه - Contact" },
-      { name: "description", content: "تواصل مع أفضل نجار في جدة عبر الهاتف أو واتساب للحصول على عرض سعر مجاني." },
+      { name: "description", content: "تواصل مع نجار الحمدانية في جدة عبر الهاتف واطلب عرض سعر لخدمات النجارة." },
       { property: "og:title", content: "تواصل معنا | نجار الحمدانية جده فك و تركيب اثاث و صيانه" },
       { property: "og:url", content: "https://www.nazeercarpenter.com/contact" },
     ],
@@ -17,14 +17,6 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
-  const [form, setForm] = useState({ name: "", phone: "", service: SERVICES[0].titleAr, message: "" });
-
-  const sendWA = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = `السلام عليكم،%0Aالاسم: ${form.name}%0Aالجوال: ${form.phone}%0Aالخدمة: ${form.service}%0Aالرسالة: ${form.message}`;
-    window.open(`https://wa.me/${WHATSAPP}?text=${text}`, "_blank");
-  };
-
   return (
     <div>
       <section className="wood-grain text-white py-16">
@@ -37,34 +29,16 @@ function Contact() {
 
       <section className="bg-white py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10">
-          <form onSubmit={sendWA} className="bg-ink/[0.02] border border-border rounded-lg p-6 md:p-8 space-y-4">
-            <SectionHeader align="start" kicker="نموذج التواصل" titleAr="اطلب خدمتك" titleEn="Request Service" />
-            <div className="grid sm:grid-cols-2 gap-4 pt-4">
-              <Field label="الاسم" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required />
-              <Field label="رقم الجوال" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} required type="tel" />
-            </div>
-            <label className="block">
-              <span className="text-sm font-bold">نوع الخدمة</span>
-              <select value={form.service} onChange={(e) => setForm({ ...form, service: e.target.value })} className="mt-1.5 w-full bg-white border border-border rounded-md px-3 py-2.5 text-sm">
-                {SERVICES.map((s) => <option key={s.slug}>{s.titleAr}</option>)}
-              </select>
-            </label>
-            <label className="block">
-              <span className="text-sm font-bold">الرسالة</span>
-              <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={4} className="mt-1.5 w-full bg-white border border-border rounded-md px-3 py-2.5 text-sm" placeholder="اكتب تفاصيل طلبك..." />
-            </label>
-            <button type="submit" className="w-full bg-gold text-black font-bold py-3.5 rounded-md hover:opacity-90">إرسال عبر واتساب 💬</button>
-          </form>
+          <div className="bg-ink text-white rounded-lg p-6 md:p-8">
+            <SectionHeader dark align="start" kicker="اتصل بنا" titleAr="اطلب خدمتك مباشرة" titleEn="Call to book" />
+            <p className="mt-6 text-white/70 leading-relaxed">اتصل بنا لمناقشة احتياجك وتحديد موعد الخدمة المناسبة في جدة.</p>
+            <a href={TEL_URL} className="mt-8 flex items-center justify-between gap-4 bg-gold text-black rounded-md px-5 py-4 font-bold">
+              <span className="inline-flex items-center gap-3"><PhoneIcon className="h-5 w-5" /> اتصل الآن</span>
+              <span className="font-en" dir="ltr" style={{ unicodeBidi: "isolate", direction: "ltr" }}>{PHONE_DISPLAY}</span>
+            </a>
+          </div>
 
           <div className="space-y-4">
-            <a href={TEL_URL} className="block bg-ink text-white rounded-lg p-6 hover:bg-gold hover:text-black transition">
-              <div className="text-xs opacity-70">اتصل مباشرة</div>
-              <div className="font-en font-black text-2xl mt-1" ><span style={{ unicodeBidi: "isolate", direction: "ltr" }}>{PHONE_DISPLAY}</span></div>
-            </a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="block bg-[#25D366] text-white rounded-lg p-6 hover:opacity-90">
-              <div className="text-xs opacity-90">واتساب — رد فوري</div>
-              <div className="font-black text-2xl mt-1">راسلنا الآن 💬</div>
-            </a>
             <div className="border border-border rounded-lg p-6">
               <div className="text-sm text-muted-foreground">ساعات العمل</div>
               <div className="font-bold text-lg mt-1">السبت - الخميس</div>
@@ -82,15 +56,5 @@ function Contact() {
         </div>
       </section>
     </div>
-  );
-}
-
-function Field({ label, value, onChange, type = "text", required = false }: { label: string; value: string; onChange: (v: string) => void; type?: string; required?: boolean }) {
-  return (
-    <label className="block">
-      <span className="text-sm font-bold">{label}</span>
-      <input type={type} value={value} onChange={(e) => onChange(e.target.value)} required={required}
-        className="mt-1.5 w-full bg-white border border-border rounded-md px-3 py-2.5 text-sm focus:border-gold focus:outline-none" />
-    </label>
   );
 }

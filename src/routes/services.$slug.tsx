@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { SERVICES, TEL_URL, WHATSAPP_URL, PHONE, NEIGHBORHOODS, COVERAGE_PARAGRAPH, PRIMARY_NEIGHBORHOODS_EN } from "@/lib/site-data";
+import { SERVICES, TEL_URL, PHONE, NEIGHBORHOODS, COVERAGE_PARAGRAPH, PRIMARY_NEIGHBORHOODS_EN } from "@/lib/site-data";
 import { ServiceIcon } from "@/components/icons";
 import { SectionHeader } from "@/routes/index";
 import { marked } from "marked";
@@ -34,7 +34,7 @@ const SEO_OVERRIDES: Record<string, SeoOverride> = {
     whyChooseAr: "لماذا تختار خدمتنا لتركيب غرف النوم",
     whyChooseEn: "Why Choose Our Bedroom Installation Service",
     ctaTitleAr: "جاهز لتركيب غرفة نومك اليوم؟",
-    relatedSlugs: ["furniture-renovation", "ikea-assembly", "kitchen-installation", "door-repair"],
+    relatedSlugs: ["ikea-assembly", "kitchen-installation", "door-repair"],
     faqs: [
       {
         q: "لماذا تركيب غرفة النوم يحتاج إلى نجار محترف؟",
@@ -62,7 +62,7 @@ const SEO_OVERRIDES: Record<string, SeoOverride> = {
     whyChooseAr: "لماذا تختار خدمتنا لإصلاح الأبواب",
     whyChooseEn: "Why Choose Our Door Repair Service",
     ctaTitleAr: "بابك يحتاج إصلاح عاجل؟",
-    relatedSlugs: ["wood-decoration", "kitchen-installation", "bedroom-assembly", "ikea-assembly"],
+    relatedSlugs: ["kitchen-installation", "bedroom-assembly", "ikea-assembly"],
     faqs: [
       {
         q: "كم تستغرق خدمة إصلاح الأبواب؟",
@@ -239,7 +239,6 @@ function ServicePage() {
               <p className="mt-5 text-white/80 max-w-2xl leading-relaxed">{service.shortAr}</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href={TEL_URL} className="bg-gold text-black font-bold px-6 py-3 rounded-md hover:opacity-90">اتصل الآن 📞</a>
-                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="border-2 border-gold text-gold font-bold px-6 py-3 rounded-md hover:bg-gold hover:text-black transition">احصل على سعر مجاني 💬</a>
               </div>
             </div>
           </div>
@@ -274,12 +273,10 @@ function ServicePage() {
                 <p className="text-white/70 text-sm mt-1">رد فوري خلال دقائق — تغطية جميع أحياء جدة</p>
               </div>
               <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noreferrer"
+                href={TEL_URL}
                 className="bg-gold text-black font-bold px-6 py-3 rounded-md hover:opacity-90 whitespace-nowrap"
               >
-                تواصل معنا الآن عبر واتساب 💬
+                اتصل بنا الآن للحجز 📞
               </a>
             </div>
 
@@ -304,9 +301,9 @@ function ServicePage() {
           </div>
           <div className="mt-12 text-center bg-gold text-black rounded-lg p-8 md:p-10">
             <h3 className="text-2xl md:text-3xl font-black">احصل على سعر مجاني الآن</h3>
-            <p className="mt-2 text-black/70">رد فوري على واتساب — بدون أي التزام</p>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 bg-black text-gold font-bold px-7 py-3.5 rounded-md hover:bg-[oklch(0.2_0_0)]">
-              راسلنا على واتساب 💬
+            <p className="mt-2 text-black/70">اتصل بنا مباشرة — بدون أي التزام</p>
+            <a href={TEL_URL} className="mt-5 inline-flex items-center gap-2 bg-black text-gold font-bold px-7 py-3.5 rounded-md hover:bg-[oklch(0.2_0_0)]">
+              اتصل لطلب الخدمة 📞
             </a>
           </div>
         </div>

@@ -1,10 +1,8 @@
 import bedroomImg from "@/assets/services/bedroom-assembly.jpg";
 import kitchenImg from "@/assets/services/kitchen-installation.jpg";
 import doorImg from "@/assets/services/door-repair.jpg";
-import decorImg from "@/assets/services/wood-decoration.jpg";
 import ikeaImg from "@/assets/services/ikea-assembly.jpg";
 import curtainImg from "@/assets/services/curtain-installation.jpg";
-import renovationImg from "@/assets/services/furniture-renovation.jpg";
 
 export type Service = {
   slug: string;
@@ -18,8 +16,6 @@ export type Service = {
 
 export const PHONE = "+966534875139";
 export const PHONE_DISPLAY = "966534875139";
-export const WHATSAPP = "966534875139";
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP}`;
 export const TEL_URL = `tel:${PHONE}`;
 
 export const NEIGHBORHOODS = [
@@ -82,21 +78,6 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    slug: "wood-decoration",
-    titleAr: "نجارة ديكور",
-    titleEn: "Wood Decoration",
-    shortAr: "تصميم وتنفيذ ديكورات خشبية فاخرة",
-    icon: "deco",
-    image: decorImg,
-    tasks: [
-      "تصميم وتنفيذ ديكورات الأسقف الخشبية",
-      "ديكورات الجدران والبراويز الخشبية",
-      "تفصيل رفوف ومكتبات ديكورية",
-      "ديكورات فيلات وقصور",
-      "أعمال نجارة للمساجد والفنادق",
-    ],
-  },
-  {
     slug: "ikea-assembly",
     titleAr: "فك وتركيب أثاث ايكيا",
     titleEn: "IKEA Assembly",
@@ -124,21 +105,6 @@ export const SERVICES: Service[] = [
       "تغيير وإزالة الستائر القديمة",
       "قياس دقيق لجميع المقاسات",
       "خدمة منزلية متكاملة",
-    ],
-  },
-  {
-    slug: "furniture-renovation",
-    titleAr: "ترميم وتجديد أثاث",
-    titleEn: "Furniture Renovation",
-    shortAr: "إعادة الحياة لأثاثك القديم",
-    icon: "renew",
-    image: renovationImg,
-    tasks: [
-      "ترميم وتصليح الأثاث التالف والمكسور",
-      "تجديد دهانات وتشطيبات الأخشاب",
-      "تحديث تصاميم الأثاث القديم",
-      "معالجة الخدوش والشقوق والكسور",
-      "إعادة الأثاث لمظهر الجديد بضمان",
     ],
   },
 ];
