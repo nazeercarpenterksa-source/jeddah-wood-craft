@@ -14,10 +14,6 @@ export type Service = {
   tasks: string[];
 };
 
-export const PHONE = "+966534875139";
-export const PHONE_DISPLAY = "966534875139";
-export const TEL_URL = `tel:${PHONE}`;
-
 export const NEIGHBORHOODS = [
   "حي الحمدانية","حي الفلاح","حي الكوثر","حي الريحان","حي الصالحية","حي الأصالة",
   "حي الروضة","حي السلامة","حي الحمراء","حي الزهراء","حي الأندلس","حي النزهة",

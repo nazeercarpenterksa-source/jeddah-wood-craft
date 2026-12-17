@@ -1,15 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { TEL_URL, PHONE_DISPLAY } from "@/lib/site-data";
 import { SectionHeader } from "@/routes/index";
-import { PhoneIcon } from "@/components/icons";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "تواصل معنا | نجار الحمدانية جده فك و تركيب اثاث و صيانه - Contact" },
-      { name: "description", content: "تواصل مع نجار الحمدانية في جدة عبر الهاتف واطلب عرض سعر لخدمات النجارة." },
+      { name: "description", content: "تعرف على خدمات نجار الحمدانية في جدة ومناطق التغطية وساعات العمل." },
       { property: "og:title", content: "تواصل معنا | نجار الحمدانية جده فك و تركيب اثاث و صيانه" },
+      { property: "og:description", content: "موقع نجار الحمدانية ومناطق الخدمة وساعات العمل في جدة." },
+      { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.nazeercarpenter.com/contact" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "تواصل معنا | نجار الحمدانية جده فك و تركيب اثاث و صيانه" },
+      { name: "twitter:description", content: "موقع نجار الحمدانية ومناطق الخدمة وساعات العمل في جدة." },
     ],
     links: [{ rel: "canonical", href: "https://www.nazeercarpenter.com/contact" }],
   }),
@@ -23,19 +26,15 @@ function Contact() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <Link to="/" className="text-gold text-sm">← الرئيسية</Link>
           <h1 className="text-4xl md:text-5xl font-black mt-4">تواصل <span className="text-gold">معنا</span></h1>
-          <p className="mt-4 text-white/70 max-w-xl">جاهزون لخدمتك في أي وقت — احصل على عرض سعر مجاني خلال دقائق.</p>
+          <p className="mt-4 text-white/70 max-w-xl">تعرف على موقعنا ومناطق الخدمة وساعات العمل في جدة.</p>
         </div>
       </section>
 
       <section className="bg-white py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10">
           <div className="bg-ink text-white rounded-lg p-6 md:p-8">
-            <SectionHeader dark align="start" kicker="اتصل بنا" titleAr="اطلب خدمتك مباشرة" titleEn="Call to book" />
-            <p className="mt-6 text-white/70 leading-relaxed">اتصل بنا لمناقشة احتياجك وتحديد موعد الخدمة المناسبة في جدة.</p>
-            <a href={TEL_URL} className="mt-8 flex items-center justify-between gap-4 bg-gold text-black rounded-md px-5 py-4 font-bold">
-              <span className="inline-flex items-center gap-3"><PhoneIcon className="h-5 w-5" /> اتصل الآن</span>
-              <span className="font-en" dir="ltr" style={{ unicodeBidi: "isolate", direction: "ltr" }}>{PHONE_DISPLAY}</span>
-            </a>
+            <SectionHeader dark align="start" kicker="خدمات النجارة" titleAr="نخدم حي الحمدانية وجدة" titleEn="Serving Jeddah" />
+            <p className="mt-6 text-white/70 leading-relaxed">نقدم خدمات فك وتركيب الأثاث وصيانة الأبواب والمطابخ في حي الحمدانية وجميع أحياء جدة.</p>
           </div>
 
           <div className="space-y-4">

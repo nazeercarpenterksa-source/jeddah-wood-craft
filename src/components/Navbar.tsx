@@ -1,7 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { PHONE_DISPLAY, TEL_URL } from "@/lib/site-data";
-import { PhoneIcon } from "./icons";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -29,12 +27,6 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
-          <a href={TEL_URL} className="font-en text-sm text-white/80 hover:text-gold flex items-center gap-2" dir="ltr">
-            <PhoneIcon className="h-4 w-4 text-gold" /> <span style={{ unicodeBidi: "isolate", direction: "ltr" }}>{PHONE_DISPLAY}</span>
-          </a>
-        </div>
-
         <button className="md:hidden h-10 w-10 grid place-items-center" onClick={() => setOpen(!open)} aria-label="menu">
           <div className="space-y-1.5">
             <span className="block h-0.5 w-6 bg-white" />
@@ -49,9 +41,6 @@ export function Navbar() {
           {links.map((l) => (
             <a key={l.to} href={l.to} onClick={() => setOpen(false)} className="block py-2 text-base border-b border-white/5">{l.label}</a>
           ))}
-          <a href={TEL_URL} className="font-en text-sm text-gold flex items-center gap-2 pt-2" dir="ltr">
-            <PhoneIcon className="h-4 w-4" /> <span style={{ unicodeBidi: "isolate", direction: "ltr" }}>{PHONE_DISPLAY}</span>
-          </a>
         </div>
       )}
     </header>

@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import { FloatingCTA } from "../components/FloatingCTA";
 
 function NotFoundComponent() {
   return (
@@ -107,7 +106,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         "@type": "LocalBusiness",
         name: "نجار الحمدانية جده فك و تركيب اثاث و صيانه",
         image: "",
-        telephone: "+966534875139",
         address: { "@type": "PostalAddress", addressLocality: "Jeddah", addressCountry: "SA" },
         areaServed: "Jeddah",
         priceRange: "$$",
@@ -141,11 +139,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Navbar />
-      <main className="min-h-screen pb-24 md:pb-0">
+      <main className="min-h-screen">
         <Outlet />
       </main>
       <Footer />
-      <FloatingCTA />
     </QueryClientProvider>
   );
 }

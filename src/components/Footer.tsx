@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { SERVICES, NEIGHBORHOODS, PHONE_DISPLAY, TEL_URL } from "@/lib/site-data";
+import { SERVICES, NEIGHBORHOODS } from "@/lib/site-data";
 
 export function Footer() {
   return (
@@ -13,9 +13,6 @@ export function Footer() {
           <p className="text-sm leading-relaxed">
             نجار الحمدانية جده فك و تركيب اثاث و صيانه لخدمات النجارة المنزلية والتجارية. خبرة تزيد عن 15 سنة وضمان على جميع الأعمال.
           </p>
-          <a href={TEL_URL} className="mt-4 inline-flex items-center gap-2 text-sm font-en text-gold hover:text-white transition" dir="ltr">
-            <span aria-hidden="true">📞</span> <span style={{ unicodeBidi: "isolate", direction: "ltr" }}>{PHONE_DISPLAY}</span>
-          </a>
           <p className="text-xs mt-2 text-white/60">جدة، المملكة العربية السعودية</p>
         </div>
 
@@ -38,11 +35,8 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-white text-sm font-bold mb-4 text-gold">اتصل بنا</h4>
-          <div className="flex flex-col gap-3">
-            <a href={TEL_URL} className="border border-white/15 hover:border-gold rounded-md px-4 py-2.5 text-sm">📞 اتصل الآن</a>
-          </div>
-          <p className="text-xs text-white/60 mt-5">السبت - الخميس<br/>7 صباحاً - 10 مساءً</p>
+          <h4 className="text-white text-sm font-bold mb-4 text-gold">ساعات العمل</h4>
+          <p className="text-sm text-white/60">السبت - الخميس<br/>7 صباحاً - 10 مساءً</p>
         </div>
       </div>
 

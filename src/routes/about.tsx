@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SectionHeader } from "@/routes/index";
-import { TEL_URL } from "@/lib/site-data";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -8,7 +7,12 @@ export const Route = createFileRoute("/about")({
       { title: "من نحن | نجار الحمدانية جده فك و تركيب اثاث و صيانه - About Us" },
       { name: "description", content: "تعرف على نجار الحمدانية جده فك و تركيب اثاث و صيانه - خبرة 15 سنة في النجارة و2000+ عميل راضٍ في جميع أحياء جدة." },
       { property: "og:title", content: "من نحن | نجار الحمدانية جده فك و تركيب اثاث و صيانه" },
+      { property: "og:description", content: "تعرف على فريق نجار الحمدانية وخبرته في خدمات النجارة بجميع أحياء جدة." },
+      { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.nazeercarpenter.com/about" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "من نحن | نجار الحمدانية جده فك و تركيب اثاث و صيانه" },
+      { name: "twitter:description", content: "تعرف على فريق نجار الحمدانية وخبرته في خدمات النجارة بجميع أحياء جدة." },
     ],
     links: [{ rel: "canonical", href: "https://www.nazeercarpenter.com/about" }],
   }),
@@ -75,9 +79,6 @@ function About() {
                 <p className="mt-2 text-white/70 text-sm">{v.d}</p>
               </div>
             ))}
-          </div>
-          <div className="text-center mt-12 flex flex-wrap gap-3 justify-center">
-            <a href={TEL_URL} className="bg-gold text-black font-bold px-6 py-3 rounded-md">اتصل الآن 📞</a>
           </div>
         </div>
       </section>

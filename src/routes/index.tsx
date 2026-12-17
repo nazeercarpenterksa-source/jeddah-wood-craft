@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SERVICES, NEIGHBORHOODS, TEL_URL, PHONE_DISPLAY, PHONE, COVERAGE_PARAGRAPH, PRIMARY_NEIGHBORHOODS_EN } from "@/lib/site-data";
-import { PhoneIcon, ServiceIcon, StarIcon } from "@/components/icons";
+import { SERVICES, NEIGHBORHOODS, COVERAGE_PARAGRAPH, PRIMARY_NEIGHBORHOODS_EN } from "@/lib/site-data";
+import { ServiceIcon, StarIcon } from "@/components/icons";
 import heroImage from "@/assets/hero-carpenter.jpg";
 
 export const Route = createFileRoute("/")({
@@ -10,7 +10,11 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "نجار محترف في حي الحمدانية بجدة لخدمات فك وتركيب الأثاث، المطابخ، الأبواب والديكورات. نخدم حي الحمدانية، الفلاح، الكوثر، الريحان، الصالحية، الأصالة وجميع أحياء جدة." },
       { property: "og:title", content: "نجار الحمدانية جده فك و تركيب اثاث و صيانه" },
       { property: "og:description", content: "خدمات نجارة احترافية في حي الحمدانية وجميع أحياء جدة - خبرة 15 سنة" },
+      { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.nazeercarpenter.com/" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "نجار الحمدانية جده فك و تركيب اثاث و صيانه | جدة" },
+      { name: "twitter:description", content: "خدمات نجارة احترافية في حي الحمدانية وجميع أحياء جدة - خبرة 15 سنة" },
     ],
     links: [{ rel: "canonical", href: "https://www.nazeercarpenter.com/" }],
     scripts: [
@@ -21,7 +25,6 @@ export const Route = createFileRoute("/")({
           "@type": "LocalBusiness",
           name: "نجار الحمدانية جده فك و تركيب اثاث و صيانه",
           image: "https://www.nazeercarpenter.com/",
-          telephone: PHONE,
           priceRange: "$$",
           url: "https://www.nazeercarpenter.com/",
           address: {
@@ -77,11 +80,6 @@ function Home() {
             <p className="mt-6 text-base md:text-lg text-white/80 leading-relaxed max-w-2xl">
               خدمات نجارة احترافية لجميع أحياء جدة — نتواجد في حي الحمدانية ونخدم حي الفلاح، حي الكوثر، حي الريحان، حي الصالحية، حي الأصالة وباقي أحياء جدة. فك وتركيب الأثاث، تفصيل مطابخ، ديكورات خشبية، أبواب وأكثر. خبرة تزيد عن 15 سنة وضمان كامل على جميع الأعمال.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={TEL_URL} className="bg-gold text-black font-bold px-6 py-3.5 rounded-md hover:bg-[oklch(0.82_0.14_85)] transition inline-flex items-center gap-2">
-                اتصل الآن 📞
-              </a>
-            </div>
             <div className="mt-10 flex flex-wrap gap-8 text-sm">
               <div><div className="text-2xl font-black text-gold">15+</div><div className="text-white/60">سنة خبرة</div></div>
               <div><div className="text-2xl font-black text-gold">2000+</div><div className="text-white/60">عميل راضٍ</div></div>
@@ -178,16 +176,9 @@ function Home() {
           <div>
             <SectionHeader align="start" kicker="تواصل معنا" titleAr="جاهزون لخدمتك في أي وقت" titleEn="Contact Us" />
             <p className="mt-6 text-muted-foreground leading-relaxed">
-              اتصل بنا الآن للحصول على عرض سعر مجاني. مقرنا في <strong className="text-ink">حي الحمدانية بجدة</strong> ونصل إليك في جميع الأحياء المجاورة.
+              نخدم حي الحمدانية بجدة وجميع الأحياء المجاورة، ونقدم خدمات نجارة منزلية باحترافية.
             </p>
             <div className="mt-8 space-y-4">
-              <a href={TEL_URL} className="flex items-center gap-4 bg-ink text-white rounded-lg px-5 py-4 hover:bg-gold hover:text-black transition">
-                <PhoneIcon className="h-7 w-7 text-gold" />
-                <div>
-                  <div className="text-xs opacity-90">اتصل الآن</div>
-                  <div className="font-bold font-en" ><span style={{ unicodeBidi: "isolate", direction: "ltr" }}>{PHONE_DISPLAY}</span></div>
-                </div>
-              </a>
               <div className="flex items-center gap-4 border border-border rounded-lg px-5 py-4">
                 <span className="text-2xl">📍</span>
                 <div>

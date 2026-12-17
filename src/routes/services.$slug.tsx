@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { SERVICES, TEL_URL, PHONE, NEIGHBORHOODS, COVERAGE_PARAGRAPH, PRIMARY_NEIGHBORHOODS_EN } from "@/lib/site-data";
+import { SERVICES, NEIGHBORHOODS, COVERAGE_PARAGRAPH, PRIMARY_NEIGHBORHOODS_EN } from "@/lib/site-data";
 import { ServiceIcon } from "@/components/icons";
 import { SectionHeader } from "@/routes/index";
 import { marked } from "marked";
@@ -21,7 +21,6 @@ type SeoOverride = {
   keywordEn: string;
   whyChooseAr?: string;
   whyChooseEn?: string;
-  ctaTitleAr?: string;
   faqs?: { q: string; a: string }[];
   relatedSlugs?: string[];
 };
@@ -33,7 +32,6 @@ const SEO_OVERRIDES: Record<string, SeoOverride> = {
     keywordEn: "Bedroom Installation Service Jeddah",
     whyChooseAr: "لماذا تختار خدمتنا لتركيب غرف النوم",
     whyChooseEn: "Why Choose Our Bedroom Installation Service",
-    ctaTitleAr: "جاهز لتركيب غرفة نومك اليوم؟",
     relatedSlugs: ["ikea-assembly", "kitchen-installation", "door-repair"],
     faqs: [
       {
@@ -61,7 +59,6 @@ const SEO_OVERRIDES: Record<string, SeoOverride> = {
     keywordEn: "Door Repair Service Jeddah",
     whyChooseAr: "لماذا تختار خدمتنا لإصلاح الأبواب",
     whyChooseEn: "Why Choose Our Door Repair Service",
-    ctaTitleAr: "بابك يحتاج إصلاح عاجل؟",
     relatedSlugs: ["kitchen-installation", "bedroom-assembly", "ikea-assembly"],
     faqs: [
       {
@@ -132,7 +129,6 @@ export const Route = createFileRoute("/services/$slug")({
           provider: {
             "@type": "LocalBusiness",
             name: "نجار الحمدانية جده فك و تركيب اثاث و صيانه",
-            telephone: PHONE,
             priceRange: "$$",
             image: imageAbs,
             address: { "@type": "PostalAddress", addressLocality: "Al Hamadaniyyah, Jeddah", addressRegion: "Makkah", addressCountry: "SA" },
@@ -237,9 +233,6 @@ function ServicePage() {
                 </strong>
               </div>
               <p className="mt-5 text-white/80 max-w-2xl leading-relaxed">{service.shortAr}</p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href={TEL_URL} className="bg-gold text-black font-bold px-6 py-3 rounded-md hover:opacity-90">اتصل الآن 📞</a>
-              </div>
             </div>
           </div>
         </div>
@@ -267,19 +260,6 @@ function ServicePage() {
               dangerouslySetInnerHTML={{ __html: contentBySlug[service.slug] }}
             />
 
-            <div className="mt-10 bg-ink text-white rounded-lg p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-r-4 border-gold">
-              <div className="text-center sm:text-right">
-                <div className="text-xl md:text-2xl font-black">{override?.ctaTitleAr ?? `تحتاج ${service.titleAr}؟ نحن هنا لمساعدتك`}</div>
-                <p className="text-white/70 text-sm mt-1">رد فوري خلال دقائق — تغطية جميع أحياء جدة</p>
-              </div>
-              <a
-                href={TEL_URL}
-                className="bg-gold text-black font-bold px-6 py-3 rounded-md hover:opacity-90 whitespace-nowrap"
-              >
-                اتصل بنا الآن للحجز 📞
-              </a>
-            </div>
-
             <p className="mt-6 text-sm leading-relaxed text-ink/80 bg-gold/10 border-r-4 border-gold rounded-lg p-5">
               {COVERAGE_PARAGRAPH}
             </p>
@@ -298,13 +278,6 @@ function ServicePage() {
                 <p className="text-white/60 text-sm mt-2 leading-relaxed">{r.desc}</p>
               </div>
             ))}
-          </div>
-          <div className="mt-12 text-center bg-gold text-black rounded-lg p-8 md:p-10">
-            <h3 className="text-2xl md:text-3xl font-black">احصل على سعر مجاني الآن</h3>
-            <p className="mt-2 text-black/70">اتصل بنا مباشرة — بدون أي التزام</p>
-            <a href={TEL_URL} className="mt-5 inline-flex items-center gap-2 bg-black text-gold font-bold px-7 py-3.5 rounded-md hover:bg-[oklch(0.2_0_0)]">
-              اتصل لطلب الخدمة 📞
-            </a>
           </div>
         </div>
       </section>
